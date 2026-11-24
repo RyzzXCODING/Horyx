@@ -39,6 +39,7 @@ import net.minecraft.server.level.WorldGenRegion;
 import org.jetbrains.annotations.Nullable;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.levelgen.WorldGenSettings;
 import net.minecraft.world.level.chunk.ChunkAccess;
 #if MC_VER < MC_1_19_2
 import net.minecraft.world.level.levelgen.feature.ConfiguredStructureFeature;
