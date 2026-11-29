@@ -45,6 +45,8 @@ import com.seibel.distanthorizons.core.wrapperInterfaces.modAccessor.IModChecker
 import com.seibel.distanthorizons.coreapi.ModInfo;
 import com.seibel.distanthorizons.coreapi.util.ColorUtil;
 import gregtech.common.pipelike.cable.BlockCable;
+import gregtech.common.pipelike.fluidpipe.BlockFluidPipe;
+import gregtech.common.pipelike.itempipe.BlockItemPipe;
 import net.minecraft.block.*;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.Minecraft;
@@ -238,7 +240,7 @@ public class ForgeMain extends AbstractModInitializer implements IForgeMain
 				event.value.setAllowApiColorOverride(true);
 				event.value.setAllowApiTextureOverride(true);
 			}
-			else if (IS_GREGTECH_LOADED && block instanceof BlockCable)
+			else if (IS_GREGTECH_LOADED && (block instanceof BlockCable || block instanceof BlockFluidPipe || block instanceof BlockItemPipe))
 			{
 				event.value.setAllowApiColorOverride(true);
 				event.value.setAllowApiTextureOverride(true);
@@ -297,15 +299,35 @@ public class ForgeMain extends AbstractModInitializer implements IForgeMain
 				int finalReturnColor = calculateColorFromTexture(Minecraft.getMinecraft().getBlockRendererDispatcher().getBlockModelShapes().getTexture(plankState), ClientBlockStateColorCache.EColorMode.Default);
 				event.value.setColor(ColorUtil.getRed(finalReturnColor), ColorUtil.getGreen(finalReturnColor), ColorUtil.getBlue(finalReturnColor));
 			}
-			else if (IS_GREGTECH_LOADED && block instanceof BlockCable)
+			else if (IS_GREGTECH_LOADED)
 			{
-				Integer rgbColor = GregTech.getCableColor(block, event.value.getBlockPosX(), event.value.getBlockPosY(), event.value.getBlockPosZ());
-				if (rgbColor == null)
+				if (block instanceof BlockCable)
 				{
-					return;
+					Integer rgbColor = GregTech.getCableColor(block, event.value.getBlockPosX(), event.value.getBlockPosY(), event.value.getBlockPosZ());
+					if (rgbColor == null)
+					{
+						return;
+					}
+					event.value.setColor(255, ColorUtil.getRed(rgbColor), ColorUtil.getGreen(rgbColor), ColorUtil.getBlue(rgbColor));
 				}
-				
-				event.value.setColor(255, ColorUtil.getRed(rgbColor), ColorUtil.getGreen(rgbColor), ColorUtil.getBlue(rgbColor));
+				else if (block instanceof BlockFluidPipe)
+				{
+					Integer rgbColor = GregTech.getFluidPipeColor(block, event.value.getBlockPosX(), event.value.getBlockPosY(), event.value.getBlockPosZ());
+					if (rgbColor == null)
+					{
+						return;
+					}
+					event.value.setColor(255, ColorUtil.getRed(rgbColor), ColorUtil.getGreen(rgbColor), ColorUtil.getBlue(rgbColor));
+				}
+				else if (block instanceof BlockItemPipe)
+				{
+					Integer rgbColor = GregTech.getItemPipeColor(block, event.value.getBlockPosX(), event.value.getBlockPosY(), event.value.getBlockPosZ());
+					if (rgbColor == null)
+					{
+						return;
+					}
+					event.value.setColor(255, ColorUtil.getRed(rgbColor), ColorUtil.getGreen(rgbColor), ColorUtil.getBlue(rgbColor));
+				}
 			}
 		}
 		
@@ -325,10 +347,23 @@ public class ForgeMain extends AbstractModInitializer implements IForgeMain
 				TextureAtlasSprite sprite = ThermalDynamics.getThermalDynamicDuctTexture(blockState);
 				copySpriteIntoEventParam(sprite, param);
 			}
-			else if (IS_GREGTECH_LOADED && block instanceof BlockCable)
+			else if (IS_GREGTECH_LOADED)
 			{
-				TextureAtlasSprite sprite = GregTech.getCableWireTexture();
-				copySpriteIntoEventParam(sprite, param);
+				if (block instanceof BlockCable)
+				{
+					TextureAtlasSprite sprite = GregTech.getCableWireTexture();
+					copySpriteIntoEventParam(sprite, param);
+				}
+				else if (block instanceof BlockFluidPipe)
+				{
+					TextureAtlasSprite sprite = GregTech.getFluidPipeTexture();
+					copySpriteIntoEventParam(sprite, param);
+				}
+				else if (block instanceof BlockItemPipe)
+				{
+					TextureAtlasSprite sprite = GregTech.getItemPipeTexture();
+					copySpriteIntoEventParam(sprite, param);
+				}
 			}
 		}
 		
