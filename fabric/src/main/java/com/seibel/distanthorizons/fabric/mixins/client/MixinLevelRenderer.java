@@ -74,6 +74,9 @@ import com.seibel.distanthorizons.core.dependencyInjection.ModAccessorInjector;
 import com.seibel.distanthorizons.core.wrapperInterfaces.modAccessor.IIrisAccessor;
 import net.minecraft.client.renderer.chunk.ChunkSectionsToRender;
 import net.minecraft.client.renderer.feature.FeatureRenderDispatcher;
+#else
+import net.minecraft.client.renderer.chunk.ChunkSectionsToRender;
+import net.minecraft.client.renderer.feature.FeatureRenderDispatcher;
 #endif
 
 
@@ -82,6 +85,8 @@ import com.seibel.distanthorizons.common.wrappers.minecraft.MinecraftRenderWrapp
 import com.seibel.distanthorizons.common.wrappers.McObjectConverter;
 import com.seibel.distanthorizons.common.wrappers.world.ClientLevelWrapper;
 import com.seibel.distanthorizons.core.api.internal.ClientApi;
+import com.seibel.distanthorizons.core.dependencyInjection.ModAccessorInjector;
+import com.seibel.distanthorizons.core.wrapperInterfaces.modAccessor.IIrisAccessor;
 import com.seibel.distanthorizons.coreapi.ModInfo;
 import com.seibel.distanthorizons.core.logging.DhLoggerBuilder;
 
@@ -275,7 +280,6 @@ public class MixinLevelRenderer
 	@Inject(at = @At("HEAD"), method = "prepareTranslucents")
 	private void prepareTranslucents(
 		CallbackInfo callback)
-	
 	{
 		if (!firstTimeSetupComplete)
 		{
@@ -318,7 +322,11 @@ public class MixinLevelRenderer
 	// preventing us from adding our own render pass inbetween
 	@Inject(at = @At("HEAD"), method = "executeOit")
 	private void executeOit(
+		#if MC_VER <= MC_26_3_0
 		final ChunkSectionsToRender chunkSectionsToRender, final FeatureRenderDispatcher.PreparedFrame featureFrame,
+		#else
+		final ChunkSectionsToRender chunkSectionsToRender, final FeatureRenderDispatcher.PreparedFrame featureFrame, final boolean hasWaterMask,
+		#endif
 		CallbackInfo callback)
 	{ ClientApi.INSTANCE.renderFadeTransparent(); }
 	

@@ -21,6 +21,14 @@ import com.mojang.blaze3d.systems.GpuDevice;
 import com.mojang.blaze3d.systems.RenderPass;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.VertexFormat;
+#elif MC_VER <= MC_26_3_0
+import com.mojang.renderpearl.api.buffers.GpuBuffer;
+import com.mojang.renderpearl.api.commands.CommandEncoder;
+import com.mojang.renderpearl.api.device.GpuDevice;
+import com.mojang.renderpearl.api.commands.RenderPass;
+import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.renderpearl.api.pipeline.IndexType;
+import com.mojang.renderpearl.api.pipeline.CompiledRenderPipeline;
 #else
 import com.mojang.renderpearl.api.buffers.GpuBuffer;
 import com.mojang.renderpearl.api.commands.CommandEncoder;
@@ -29,6 +37,8 @@ import com.mojang.renderpearl.api.commands.RenderPass;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.renderpearl.api.pipeline.IndexType;
 import com.mojang.renderpearl.api.pipeline.CompiledRenderPipeline;
+import com.mojang.renderpearl.api.GpuFormat;
+import com.mojang.renderpearl.api.pipeline.RenderPassLayout;
 #endif
 
 #if MC_VER <= MC_26_2_0
@@ -74,12 +84,28 @@ public class RenderPassWrapper implements AutoCloseable
 			/*optionalClearColorAsInt*/ OptionalInt.empty(),
 			depthTexture.getTextureView(),
 			/*optionalDepthValueAsDouble*/ OptionalDouble.empty());
-		#else
+		#elif MC_VER <= MC_26_3_0
 		this.renderPass = COMMAND_ENCODER.createRenderPass(
 			nameGetterFunc,
 			colorTexture.getTextureView(),
 			/*clearColor*/ Optional.empty(),
 			depthTexture.getTextureView(),
+			/*clearDepth*/ OptionalDouble.empty());
+		#else
+		
+		RenderPassLayout.Builder builder = RenderPassLayout.builder(nameGetterFunc.get());
+		{
+			builder.withAttachment(GpuFormat.RGBA8_UNORM);
+			builder.withAttachment(GpuFormat.D32_FLOAT);
+		}
+		RenderPassLayout layout = builder.build();
+		
+		this.renderPass = COMMAND_ENCODER.createRenderPass(
+			nameGetterFunc, 
+			layout, 
+			colorTexture.getTextureView(), 
+			/*clearColor*/ Optional.empty(), 
+			depthTexture.getTextureView(), 
 			/*clearDepth*/ OptionalDouble.empty());
 		#endif
 	}
@@ -134,8 +160,11 @@ public class RenderPassWrapper implements AutoCloseable
 	{
 		#if MC_VER <= MC_26_2_0
 		this.renderPass.setPipeline(pipeline);
-		#else
+		#elif MC_VER <= MC_26_3_0
 		CompiledRenderPipeline compiledPipeline = RenderSystem.getCompiledPipeline(pipeline);
+		this.renderPass.setPipeline(compiledPipeline);
+		#else
+		CompiledRenderPipeline compiledPipeline = RenderSystem.getCompiledPipeline(pipeline, this.renderPass.activeSubpass());
 		this.renderPass.setPipeline(compiledPipeline);
 		#endif
 	}

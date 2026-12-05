@@ -34,7 +34,9 @@ import com.mojang.blaze3d.platform.CompareOp;
 import com.mojang.blaze3d.platform.CompareOp;
 import com.mojang.blaze3d.GpuFormat;
 import com.mojang.blaze3d.PrimitiveTopology;
+#elif MC_VER <= MC_26_3_0
 #else
+import com.mojang.blaze3d.pipeline.RenderPipeline;
 #endif
 
 import java.io.IOException;
@@ -51,7 +53,7 @@ public class RenderPipelineBuilderWrapper
 	private static final ClassLoader CLASS_LOADER = RenderPipelineBuilderWrapper.class.getClassLoader();
 	
 	
-	private final RenderPipelSine.Builder blazePipelineBuilder;
+	private final RenderPipeline.Builder blazePipelineBuilder;
 	
 	// variables for specific builder options should be put next to their builder methods for simpler organization
 	
@@ -288,12 +290,19 @@ public class RenderPipelineBuilderWrapper
 					this.writeColor ? ColorTargetState.WRITE_ALL : ColorTargetState.WRITE_NONE
 				)
 			);
-			#else
+			#elif MC_VER <= MC_26_3_0
 			this.blazePipelineBuilder.withColorTargetState(
 				new ColorTargetState(
 					Optional.ofNullable(this.blendFunction),
 					GpuFormat.RGBA8_UNORM,
 					this.writeColor ? ColorTargetState.WRITE_ALL : ColorTargetState.WRITE_NONE
+				)
+			);
+			#else
+			this.blazePipelineBuilder.withColorTargetState(
+				new ColorTargetState(
+					Optional.ofNullable(this.blendFunction),
+					15 /* writeMask */ // TODO what does this "15" represent? James just copied it from MC's internal method 
 				)
 			);
 			#endif
