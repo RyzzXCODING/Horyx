@@ -1125,8 +1125,7 @@ public class BlockStateWrapper implements IBlockStateWrapper
 			return false;
 		}
 		
-		ResourceKey<BlockSoundSet> key = sounds.get();
-		return key.registry().equals(desiredState.registry());
+		return sounds.get().equals(desiredState);
 	}
 	#endif
 	
