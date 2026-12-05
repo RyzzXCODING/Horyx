@@ -141,9 +141,11 @@ public final class StepBiomes extends AbstractWorldGenStep
 	}
 	
 	
+	
 	//=========//
 	// MC 26.4 //
 	//=========//
+	//region
 	
 	#if MC_VER <= MC_26_3_0
 	#else
@@ -219,6 +221,8 @@ public final class StepBiomes extends AbstractWorldGenStep
 		};
 	}
 	#endif
+	
+	//endregion
 	
 	
 	
