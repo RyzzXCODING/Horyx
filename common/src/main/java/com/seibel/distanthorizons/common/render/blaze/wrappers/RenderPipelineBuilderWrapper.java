@@ -274,8 +274,14 @@ public class RenderPipelineBuilderWrapper
 				case LESS:
 					compareOp = CompareOp.LESS_THAN;
 					break;
+				case LESS_OR_EQUAL:
+					compareOp = CompareOp.LESS_THAN_OR_EQUAL;
+					break;
 				case GREATER:
 					compareOp = CompareOp.GREATER_THAN;
+					break;
+				case GREATER_OR_EQUAL:
+					compareOp = CompareOp.GREATER_THAN_OR_EQUAL;
 					break;
 				
 				default:
@@ -447,7 +453,9 @@ public class RenderPipelineBuilderWrapper
 	{
 		NONE,
 		GREATER,
-		LESS;
+		GREATER_OR_EQUAL,
+		LESS,
+		LESS_OR_EQUAL;
 	}
 	
 	private enum EDhShaderType

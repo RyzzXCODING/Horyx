@@ -8,16 +8,19 @@ public class BlazeDhMetaRenderer {}
 import com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiAfterColorDepthTextureCreatedEvent;
 import com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiRenderParam;
 import com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiTextureCreatedParam;
-import com.seibel.distanthorizons.common.render.blaze.apply.BlazeDhCopyRenderer;
 import com.seibel.distanthorizons.common.render.blaze.wrappers.texture.BlazeTextureViewWrapper;
 import com.seibel.distanthorizons.common.render.blaze.wrappers.texture.BlazeTextureWrapper;
-import com.seibel.distanthorizons.common.wrappers.minecraft.MinecraftRenderWrapper;
 import com.seibel.distanthorizons.core.dependencyInjection.SingletonInjector;
 import com.seibel.distanthorizons.core.render.DhApiRenderProxy;
 import com.seibel.distanthorizons.coreapi.util.ColorUtil;
 import com.seibel.distanthorizons.core.wrapperInterfaces.minecraft.IMinecraftRenderWrapper;
 import com.seibel.distanthorizons.api.interfaces.render.renderDef.IDhApiMetaRenderer;
 import com.seibel.distanthorizons.coreapi.DependencyInjection.ApiEventInjector;
+
+#if MC_VER <= MC_26_3_0
+#else
+import com.seibel.distanthorizons.common.render.blaze.apply.BlazeDhMcCompositeRenderer;
+#endif
 
 import java.awt.*;
 
@@ -82,8 +85,15 @@ public class BlazeDhMetaRenderer implements IDhApiMetaRenderer
 	@Override
 	public void copyToMcTexture(DhApiRenderParam renderParams)
 	{
+		#if MC_VER <= MC_26_3_0
 		this.mcColorTextureWrapper.tryWrap(MinecraftRenderWrapper.INSTANCE.getRenderTarget().getColorTexture());
 		BlazeDhCopyRenderer.INSTANCE.render(this.dhColorTextureWrapper, this.mcColorTextureWrapper);
+		#else
+		// MC 26.4 clears its color/depth and renders the sky inside its main render pass,
+		// so DH has to be composited into that pass later
+		// (see MixinLevelRenderer and BlazeDhMcCompositeRenderer)
+		BlazeDhMcCompositeRenderer.INSTANCE.uploadUniforms(renderParams);
+		#endif
 	}
 	
 	//endregion
