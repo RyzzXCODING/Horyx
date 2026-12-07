@@ -19,13 +19,13 @@ This is a personal-use fork based on Distant Horizons, rebranded and optimized f
 ## Requirements
 
 - Minecraft 1.21.11
-- Fabric Loader 0.17.3 (Fabric Loader 0.20.1 is not available for MC 1.21.11)
+- Fabric Loader 0.20.1
 - Fabric API 0.139.4+1.21.11
-- Java 21
+- Java 21 (runtime), Java 25 (build)
 
 ## Installation
 
-1. Install [Fabric Loader 0.17.3](https://fabricmc.net/use/installer/) for Minecraft 1.21.11
+1. Install [Fabric Loader 0.20.1](https://fabricmc.net/use/installer/) for Minecraft 1.21.11
 2. Install [Fabric API 0.139.4+1.21.11](https://modrinth.com/mod/fabric-api/versions)
 3. Download the latest Horyx release from [GitHub Releases](https://github.com/RyzzXCODING/Horyx/releases)
 4. Place the JAR in your `mods` folder
@@ -47,11 +47,19 @@ Press the "Mods" button on the main menu, select Horyx, and click "Configure" to
 ## Building from Source
 
 ```bash
-# Requires Java 25 for build (Java 21 for runtime)
+# Clone with submodules
+git clone --recursive https://github.com/RyzzXCODING/Horyx.git
+cd Horyx
+
+# Build requires Java 25 (Gradle 9.6.1), runtime requires Java 21
 ./gradlew :fabric:build -PmcVer=1.21.11
 ```
 
 The built JAR will be in `fabric/build/libs/`.
+
+## Release
+
+The release artifact is available as `Horyx-1.21.11-Fabric-0.20.1.jar` from [GitHub Releases](https://github.com/RyzzXCODING/Horyx/releases).
 
 ## License
 
