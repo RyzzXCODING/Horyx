@@ -1,25 +1,27 @@
 {
     "schemaVersion": 1,
-    "id": "distanthorizons",
-    "version": "${version}",
+    "id": "horyx",
+    "version": "1.0.0",
 
     "provides": [ "lod" ],
     
     
-    "name": "${mod_name}",
-    "description": "${description}",
-    "authors": $authors,
+    "name": "Horyx",
+    "description": "Horyx - A performance-optimized fork of Distant Horizons for Fabric. Generates and renders simplified terrain beyond the normal view distance at a low performance cost.",
+    "authors": [
+        "Alpoyy"
+    ],
     
     "contact": {
-        "homepage": "${homepage}",
-        "sources": "${source}",
-        "issues": "${issues}"
+        "homepage": "https://github.com/RyzzXCODING/Horyx",
+        "sources": "https://github.com/RyzzXCODING/Horyx",
+        "issues": "https://github.com/RyzzXCODING/Horyx/issues"
     },
     
     "license": "LGPL-3",
     "icon": "assets/distanthorizons/icon.png",
     
-    "accessWidener": "${accessWidenerVersion}.distanthorizons.accesswidener",
+    "accessWidener": "1_21_11.distanthorizons.accesswidener",
     
     "environment": "*",
     "entrypoints": {
@@ -35,22 +37,24 @@
     },
     
     "mixins": [
-        "DistantHorizons.fabric.mixins.json"
+        "Horyx.fabric.mixins.json"
     ],
     
     "depends": {
-        "fabricloader": ">=$fabric_loader_version",
+        "fabricloader": ">=0.17.3",
         "fabric-api-base": "*",
         "fabric-lifecycle-events-v1": "*",
         "fabric-resource-loader-v0": "*",
-        "minecraft": $compatible_minecraft_versions,
-        "java": ">=${java_version}"
+        "minecraft": [
+            "1.21.11"
+        ],
+        "java": ">=21"
     },
     
     "custom": {
         "modmenu": {
             "links": {
-                "modmenu.discord": "${discord}"
+                "modmenu.discord": "https://discord.gg/xAB8G4cENx"
             }
         }
     },
@@ -58,6 +62,8 @@
     "suggests": {
     },
     
-    "breaks": $fabric_incompatibility_list,
-    "recommends": $fabric_recommend_list
+    "breaks": {
+        "vertigo": "*"
+    },
+    "recommends": {}
 }

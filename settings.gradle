@@ -1,14 +1,11 @@
 plugins {
-    // foojay automatically downloads the appropriate JDK if the required
-    // one is missing
-    // https://docs.gradle.org/current/userguide/toolchains.html#sub:download_repositories
     id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
 }
 
 // Throw an error if the core sub-project wasn't cloned
 if (!file("./coreSubProjects/LICENSE.txt").exists()) {
     println('''
-It seems that the core sub project was not included...
+It seems that the core sub project wasn't included...
  please make sure that when you were cloning the repo, you were using the `--recurse-submodules` flag on git.
  and if its too late now to re-clone the project, please grab the core sub project in whatever way you can from https://gitlab.com/jeseibel/distant-horizons-core.git
 
@@ -16,7 +13,6 @@ If you still need help with compiling, please read the Readme.md
     ''')
     throw new GradleException("coreSubProject not found")
 }
-
 
 def loadVersionProperties() {
     def mcVers = fileTree("versionProperties").files.collect { it.name.replaceAll("\\.properties", "") }
@@ -35,7 +31,7 @@ def loadVersionProperties() {
     def mcIndex = mcVers.indexOf(mcVersion)
 
     if (mcIndex == -1) {
-        def defaultVersion = "1.20.1"
+        def defaultVersion = "1.21.11"
         println "No mcVer set or invalid. Defaulting to ${defaultVersion}."
         println "Tip: Use -PmcVer=\"${defaultVersion}\" to set the MC version."
         mcVersion = defaultVersion
@@ -55,7 +51,6 @@ def loadVersionProperties() {
 }
 loadVersionProperties()
 
-
 // Minecraft-independent sub-projects
 include("core")
 project(":core").projectDir = file('coreSubProjects/core')
@@ -69,6 +64,5 @@ include("common")
     println "Adding loader: ${loaderName}"
     include(loaderName)
 }
-
 
 rootProject.name = "DistantHorizons"

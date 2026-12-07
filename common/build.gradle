@@ -1,1 +1,15 @@
 apply plugin: 'dh-loader'
+
+// Disable compileJava since common source is compiled by loader projects with proper Minecraft libraries
+tasks.named('compileJava') {
+    enabled = false
+}
+tasks.named('compileLwjglCommonJava') {
+    enabled = false
+}
+tasks.named('compileLwjgl2Java') {
+    enabled = false
+}
+tasks.named('compileLwjgl3Java') {
+    enabled = false
+}
