@@ -6,7 +6,7 @@ A performance-optimized fork of [Distant Horizons](https://gitlab.com/distant-ho
 
 Horyx generates and renders simplified terrain beyond the normal view distance at a low performance cost, allowing you to see much farther without turning your game into a slideshow.
 
-This is a personal-use fork based on Distant Horizons, rebranded and optimized for Minecraft 1.21.11 with Fabric.
+This is a personal-use fork based on Distant Horizons, rebranded and optimized for Minecraft with Fabric.
 
 ## Features
 
@@ -16,18 +16,18 @@ This is a personal-use fork based on Distant Horizons, rebranded and optimized f
 - **Mod compatibility** - Works with Sodium, Iris, and other rendering mods
 - **Configurable** - Extensive configuration options
 
-## Requirements
+## Supported Versions
 
-- Minecraft 1.21.11
-- Fabric Loader 0.20.1
-- Fabric API 0.139.4+1.21.11
-- Java 21 (runtime), Java 25 (build)
+| Minecraft | Fabric Loader | Java | Fabric API | Release JAR |
+|-----------|--------------|------|------------|-------------|
+| 1.21.11 | 0.20.1 | 21+ | 0.139.4+1.21.11 | `Horyx-1.21.11-Fabric-0.20.1.jar` |
+| 26.3 | 0.20.1 | 21+ | 0.169.0+26.3 | `Horyx-26.3-Fabric-0.20.1.jar` |
 
 ## Installation
 
-1. Install [Fabric Loader 0.20.1](https://fabricmc.net/use/installer/) for Minecraft 1.21.11
-2. Install [Fabric API 0.139.4+1.21.11](https://modrinth.com/mod/fabric-api/versions)
-3. Download the latest Horyx release from [GitHub Releases](https://github.com/RyzzXCODING/Horyx/releases)
+1. Install [Fabric Loader 0.20.1](https://fabricmc.net/use/installer/) for your Minecraft version
+2. Install [Fabric API](https://modrinth.com/mod/fabric-api/versions) matching your MC version
+3. Download the matching Horyx release from [GitHub Releases](https://github.com/RyzzXCODING/Horyx/releases)
 4. Place the JAR in your `mods` folder
 
 ## Compatibility
@@ -51,15 +51,19 @@ Press the "Mods" button on the main menu, select Horyx, and click "Configure" to
 git clone --recursive https://github.com/RyzzXCODING/Horyx.git
 cd Horyx
 
-# Build requires Java 25 (Gradle 9.6.1), runtime requires Java 21
+# Build for Minecraft 1.21.11 (requires Java 25 for build, Java 21 for runtime)
 ./gradlew :fabric:build -PmcVer=1.21.11
+
+# Build for Minecraft 26.3 (requires Java 25 for build, Java 21+ for runtime)
+./gradlew :fabric:build -PmcVer=26.3.0
 ```
 
 The built JAR will be in `fabric/build/libs/`.
 
-## Release
+## Releases
 
-The release artifact is available as `Horyx-1.21.11-Fabric-0.20.1.jar` from [GitHub Releases](https://github.com/RyzzXCODING/Horyx/releases).
+- **Horyx 1.0.0 - Minecraft 1.21.11**: https://github.com/RyzzXCODING/Horyx/releases/tag/v1.0.1-mc1.21.11
+- **Horyx 1.0.0 - Minecraft 26.3**: https://github.com/RyzzXCODING/Horyx/releases/tag/v1.0.0-mc26.3
 
 ## License
 
