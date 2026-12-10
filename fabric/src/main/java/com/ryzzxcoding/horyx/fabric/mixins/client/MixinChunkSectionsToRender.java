@@ -137,6 +137,7 @@ import com.mojang.renderpearl.api.textures.GpuTextureView;
 import com.ryzzxcoding.horyx.core.api.internal.ClientApi;
 import com.ryzzxcoding.horyx.core.dependencyInjection.ModAccessorInjector;
 import com.ryzzxcoding.horyx.core.wrapperInterfaces.modAccessor.IIrisAccessor;
+import com.ryzzxcoding.horyx.common.render.blaze.wrappers.RenderPassWrapper;
 import net.minecraft.client.renderer.chunk.ChunkSectionLayerGroup;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
@@ -180,6 +181,10 @@ public class MixinChunkSectionsToRender
 		{
 			return;
 		}
+		
+		// Set the external render pass so DH wraps it instead of creating its own
+		// This persists for the entire frame (cleared in ClientApi.runRenderThreadTasks)
+		RenderPassWrapper.setExternalRenderPass(renderPass);
 		
 		ClientApi.RENDER_STATE.canRenderOrThrow();
 		

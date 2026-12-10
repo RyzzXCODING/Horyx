@@ -88,6 +88,15 @@ public class BlazeDhMetaRenderer implements IDhApiMetaRenderer
 	public void copyToMcTexture(DhApiRenderParam renderParams)
 	{
 		#if MC_VER <= MC_26_3_0
+		// When Iris shaders are active, Iris handles the composite in its shader
+		// so we don't need to copy to MC's texture (and it would fail due to render pass conflict)
+		com.ryzzxcoding.horyx.core.wrapperInterfaces.modAccessor.IIrisAccessor irisAccessor = 
+			com.ryzzxcoding.horyx.core.dependencyInjection.ModAccessorInjector.INSTANCE.get(
+				com.ryzzxcoding.horyx.core.wrapperInterfaces.modAccessor.IIrisAccessor.class);
+		if (irisAccessor != null && irisAccessor.isShaderPackInUse()) {
+			return;
+		}
+		
 		this.mcColorTextureWrapper.tryWrap(MinecraftRenderWrapper.INSTANCE.getRenderTarget().getColorTexture());
 		BlazeDhCopyRenderer.INSTANCE.render(this.dhColorTextureWrapper, this.mcColorTextureWrapper);
 		#else

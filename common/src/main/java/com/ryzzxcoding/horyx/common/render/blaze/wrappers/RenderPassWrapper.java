@@ -34,6 +34,32 @@ public class RenderPassWrapper implements AutoCloseable
 	 */
 	private final boolean ownsRenderPass;
 	
+	/** External render pass (from Sodium/Iris) for MC 26.3+ with Iris shaders */
+	private static Object externalRenderPass;
+	
+	/**
+	 * Sets the external render pass (from Sodium/Iris) for the current frame.
+	 * When set, DH will wrap this render pass instead of creating its own.
+	 * Should be called before rendering and cleared after.
+	 */
+	public static void setExternalRenderPass(Object renderPass) {
+		externalRenderPass = renderPass;
+	}
+	
+	/**
+	 * Clears the external render pass.
+	 */
+	public static void clearExternalRenderPass() {
+		externalRenderPass = null;
+	}
+	
+	/**
+	 * Gets the external render pass if set.
+	 */
+	public static Object getExternalRenderPass() {
+		return externalRenderPass;
+	}
+	
 	//=============//
 	// constructor //
 	//=============//
@@ -54,6 +80,15 @@ public class RenderPassWrapper implements AutoCloseable
 		final IDhBlazeTexture colorTexture, 
 		final IDhBlazeTexture depthTexture)
 	{
+		// Check if there's an external render pass (from Sodium/Iris) to wrap
+		Object extRenderPass = getExternalRenderPass();
+		if (extRenderPass instanceof RenderPass) {
+			this.renderPass = (RenderPass) extRenderPass;
+			this.ownsRenderPass = false;
+			clearExternalRenderPass(); // Clear after use
+			return;
+		}
+		
 		this.ownsRenderPass = true;
 		
 		this.renderPass = COMMAND_ENCODER.createRenderPass(
@@ -207,6 +242,32 @@ public class RenderPassWrapper implements AutoCloseable
 	 */
 	private final boolean ownsRenderPass;
 	
+	/** External render pass (from Sodium/Iris) for MC 26.3+ with Iris shaders */
+	private static Object externalRenderPass;
+	
+	/**
+	 * Sets the external render pass (from Sodium/Iris) for the current frame.
+	 * When set, DH will wrap this render pass instead of creating its own.
+	 * Should be called before rendering and cleared after.
+	 */
+	public static void setExternalRenderPass(Object renderPass) {
+		externalRenderPass = renderPass;
+	}
+	
+	/**
+	 * Clears the external render pass.
+	 */
+	public static void clearExternalRenderPass() {
+		externalRenderPass = null;
+	}
+	
+	/**
+	 * Gets the external render pass if set.
+	 */
+	public static Object getExternalRenderPass() {
+		return externalRenderPass;
+	}
+	
 	//=============//
 	// constructor //
 	//=============//
@@ -223,39 +284,48 @@ public class RenderPassWrapper implements AutoCloseable
 	}
 	
 	public RenderPassWrapper(
-		final Supplier<String> nameGetterFunc, 
-		final IDhBlazeTexture colorTexture, 
-		final IDhBlazeTexture depthTexture)
-	{
-		this.ownsRenderPass = true;
+			final Supplier<String> nameGetterFunc, 
+			final IDhBlazeTexture colorTexture, 
+			final IDhBlazeTexture depthTexture)
+		{
+			// Check if there's an external render pass (from Sodium/Iris) to wrap
+			Object extRenderPass = getExternalRenderPass();
+			if (extRenderPass instanceof RenderPass) {
+				this.renderPass = (RenderPass) extRenderPass;
+				this.ownsRenderPass = false;
+				clearExternalRenderPass(); // Clear after use
+				return;
+			}
 		
-		#if MC_VER <= MC_26_1_2
-		this.renderPass = COMMAND_ENCODER.createRenderPass(
-			nameGetterFunc,
-			colorTexture.getTextureView(),
-			/*optionalClearColorAsInt*/ OptionalInt.empty(),
-			depthTexture.getTextureView(),
-			/*optionalDepthValueAsDouble*/ OptionalDouble.empty());
-		#elif MC_VER <= MC_26_3_0
-		this.renderPass = COMMAND_ENCODER.createRenderPass(
-			nameGetterFunc,
-			colorTexture.getTextureView(),
-			/*clearColor*/ Optional.empty(),
-			depthTexture.getTextureView(),
-			/*clearDepth*/ OptionalDouble.empty());
-		#else
+			this.ownsRenderPass = true;
 		
-		this.renderPass = COMMAND_ENCODER.createRenderPass(
-			nameGetterFunc,
-			// should match what's used in BlazeTextureWrapper
-			// and what's used by MC's own render pass (in order for BlazeDhMcCompositeRenderer to work properly)
-			RenderPassLayout.simple("Color + Depth", GpuFormat.RGBA8_UNORM, new GpuFormat[]{GpuFormat.D32_FLOAT}),
-			colorTexture.getTextureView(), 
-			/*clearColor*/ Optional.empty(), 
-			depthTexture.getTextureView(), 
-			/*clearDepth*/ OptionalDouble.empty());
-		#endif
-	}
+			#if MC_VER <= MC_26_1_2
+			this.renderPass = COMMAND_ENCODER.createRenderPass(
+				nameGetterFunc,
+				colorTexture.getTextureView(),
+				/*optionalClearColorAsInt*/ OptionalInt.empty(),
+				depthTexture.getTextureView(),
+				/*optionalDepthValueAsDouble*/ OptionalDouble.empty());
+			#elif MC_VER <= MC_26_3_0
+			this.renderPass = COMMAND_ENCODER.createRenderPass(
+				nameGetterFunc,
+				colorTexture.getTextureView(),
+				/*clearColor*/ Optional.empty(),
+				depthTexture.getTextureView(),
+				/*clearDepth*/ OptionalDouble.empty());
+			#else
+
+			this.renderPass = COMMAND_ENCODER.createRenderPass(
+				nameGetterFunc,
+				// should match what's used in BlazeTextureWrapper
+				// and what's used by MC's own render pass (in order for BlazeDhMcCompositeRenderer to work properly)
+				RenderPassLayout.simple("Color + Depth", GpuFormat.RGBA8_UNORM, new GpuFormat[]{GpuFormat.D32_FLOAT}),
+				colorTexture.getTextureView(), 
+				/*clearColor*/ Optional.empty(), 
+				depthTexture.getTextureView(), 
+				/*clearDepth*/ OptionalDouble.empty());
+			#endif
+		}
 	
 	//endregion
 	
